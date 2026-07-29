@@ -1,0 +1,203 @@
+openapi: "3.0.0"
+info:
+  title: Shawarma Inventory API
+  version: "0.5.0"
+
+x-yc-apigateway:
+  service_account_id: "<API_GATEWAY_SERVICE_ACCOUNT_ID>"
+  cors:
+    origin: "<NETLIFY_SITE_ORIGIN>"
+    methods: [GET, POST, PATCH, DELETE, OPTIONS]
+    allowedHeaders: [Authorization, Content-Type]
+    maxAge: 3600
+    optionsSuccessStatus: 204
+
+paths:
+  /health:
+    get:
+      responses: { "200": { description: API and database health } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /me:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Current user } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /ingredients:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Ingredient list } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "201": { description: Ingredient created } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /ingredients/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Ingredient updated } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /requests:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Request list } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "201": { description: Request created } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /requests/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Request updated } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    delete:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Request deleted } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /suppliers:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Supplier list } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "201": { description: Supplier created } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /suppliers/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Supplier updated } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /purchase-orders:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Purchase order list } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "201": { description: Purchase order created } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /purchase-orders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    delete:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Purchase order cancelled } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /purchase-orders/{id}/receive:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Delivery receipt recorded } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /purchase-receipts:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Purchase receipt list } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /users:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: User profiles } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+    post:
+      security: [{ yandexOidc: [] }]
+      responses: { "201": { description: Identity Hub user and app profile created } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Employee access updated } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+  /activity:
+    get:
+      security: [{ yandexOidc: [] }]
+      responses: { "200": { description: Activity log } }
+      x-yc-apigateway-integration:
+        $ref: "#/components/x-yc-apigateway-integrations/backendFunction"
+
+components:
+  x-yc-apigateway-integrations:
+    backendFunction:
+      type: cloud_functions
+      function_id: "<CLOUD_FUNCTION_ID>"
+      tag: "$latest"
+      service_account_id: "<API_GATEWAY_SERVICE_ACCOUNT_ID>"
+      payload_format_version: "2.0"
+
+  securitySchemes:
+    yandexOidc:
+      type: openIdConnect
+      openIdConnectUrl: "<YANDEX_OPENID_CONFIGURATION_URL>"
+      x-yc-apigateway-authorizer:
+        type: jwt
+        identitySource:
+          in: header
+          name: Authorization
+          prefix: "Bearer "
+        issuers: ["<YANDEX_OIDC_ISSUER>"]
+        audiences: ["<YANDEX_OIDC_CLIENT_ID>"]
+        requiredClaims: [sub]
+        authorizer_result_ttl_in_seconds: 60
+        jwkTtlInSeconds: 3600

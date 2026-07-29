@@ -1,0 +1,47 @@
+CREATE TABLE users (
+  id Utf8,
+  email Utf8,
+  name Utf8,
+  role Utf8,
+  active Bool,
+  created_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE ingredients (
+  id Utf8,
+  name Utf8,
+  category Utf8,
+  default_unit Utf8,
+  archived Bool,
+  created_by Utf8,
+  created_at Utf8,
+  updated_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE requests (
+  id Utf8,
+  ingredient_id Utf8,
+  quantity Double,
+  unit Utf8,
+  urgency Utf8,
+  status Utf8,
+  note Utf8,
+  created_by Utf8,
+  created_at Utf8,
+  updated_at Utf8,
+  completed_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE activity_logs (
+  id Utf8,
+  user_id Utf8,
+  action Utf8,
+  entity_type Utf8,
+  entity_id Utf8,
+  details Utf8,
+  created_at Utf8,
+  PRIMARY KEY (id)
+);

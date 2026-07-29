@@ -1,0 +1,40 @@
+CREATE TABLE suppliers (
+  id Utf8,
+  name Utf8,
+  contact_name Utf8,
+  phone Utf8,
+  notes Utf8,
+  active Bool,
+  created_by Utf8,
+  created_at Utf8,
+  updated_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE purchase_orders (
+  id Utf8,
+  request_id Utf8,
+  supplier_id Utf8,
+  ordered_quantity Double,
+  received_quantity Double,
+  unit Utf8,
+  unit_price Double,
+  expected_delivery_date Utf8,
+  status Utf8,
+  note Utf8,
+  ordered_by Utf8,
+  ordered_at Utf8,
+  updated_at Utf8,
+  received_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE purchase_receipts (
+  id Utf8,
+  order_id Utf8,
+  quantity Double,
+  note Utf8,
+  received_by Utf8,
+  received_at Utf8,
+  PRIMARY KEY (id)
+);
